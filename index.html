@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HARDAN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- WhatsApp Icon -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #0f2027;
+  color: white;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: white;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: #00d4ff;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: 0.3s;
+}
+
+nav a:hover::after { width: 100%; }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1498050108023-c5249f4df085') center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 55px;
+  animation: fadeInDown 1.5s;
+}
+
+.hero p {
+  margin: 20px;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.btn {
+  padding: 12px 30px;
+  background: linear-gradient(45deg,#00d4ff,#007bff);
+  border-radius: 30px;
+  cursor: pointer;
+  border: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* SERVICES */
+.services {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.card {
+  width: 280px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+/* MODAL */
+#modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: #111;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 400px;
+  text-align: center;
+  animation: fadeInDown 0.5s;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.7);
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(37,211,102,0.6);
+  transition: 0.3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+
+/* ANIMATION */
+@keyframes fadeInDown {
+  from {opacity:0; transform: translateY(-50px);}
+  to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HARDAN</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>We Build Powerful Digital Experiences</h2>
+  <p>Modern, fast, and scalable websites that elevate your business.</p>
+  <button class="btn" onclick="scrollToServices()">Start Now</button>
+</section>
+
+<section class="services" id="services">
+  <h2>Our Services</h2>
+
+  <div class="cards">
+    <div class="card" onclick="openService('design')">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+      <h3>Web Design</h3>
+      <p>Modern UI/UX design solutions</p>
+    </div>
+
+    <div class="card" onclick="openService('dev')">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+      <h3>Development</h3>
+      <p>Fast and scalable websites</p>
+    </div>
+
+    <div class="card" onclick="openService('seo')">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f">
+      <h3>SEO</h3>
+      <p>Grow your online presence</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <br>
+    <button class="btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 HARDAN Web Solutions</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/962781080893?text=Hello%20I%20want%20a%20website" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+function scrollToServices() {
+  document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+}
+
+function openService(type) {
+  let title = "";
+  let text = "";
+
+  if(type === "design") {
+    title = "Web Design";
+    text = "We create modern and user-friendly designs tailored to your brand.";
+  }
+
+  if(type === "dev") {
+    title = "Development";
+    text = "We build fast, secure and scalable websites using modern technologies.";
+  }
+
+  if(type === "seo") {
+    title = "SEO";
+    text = "We help you rank higher on Google and grow your business.";
+  }
+
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modalText").innerText = text;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
